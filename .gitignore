@@ -1,0 +1,6 @@
+node_modules/
+coverage/
+.DS_Store
+*.log
+.cc2codex/
+test/fixtures/**/out/
