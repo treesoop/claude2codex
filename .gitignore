@@ -4,3 +4,7 @@ coverage/
 *.log
 .cc2codex/
 test/fixtures/**/out/
+.env
+.env.*
+.idea/
+.vscode/
