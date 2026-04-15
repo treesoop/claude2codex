@@ -1,0 +1,11 @@
+{
+  "enabledPlugins": { "fake-plugin@fake-marketplace": true },
+  "extraKnownMarketplaces": {
+    "fake-marketplace": {
+      "source": {
+        "source": "directory",
+        "path": "FIXTURE_PLACEHOLDER"
+      }
+    }
+  }
+}
