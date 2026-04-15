@@ -1,0 +1,28 @@
+import fs from 'fs-extra';
+import path from 'node:path';
+import matter from 'gray-matter';
+import { ItemTypes, stableId } from '../ir/schema.js';
+
+export async function parseCommandsDir(dir, { scope, projectPath, pluginName } = {}) {
+  if (!(await fs.pathExists(dir))) return [];
+  const files = (await fs.readdir(dir)).filter((f) => f.endsWith('.md'));
+  const items = [];
+  for (const f of files) {
+    const full = path.join(dir, f);
+    const raw = await fs.readFile(full, 'utf8');
+    const { data, content } = matter(raw);
+    const name = data.name || path.basename(f, '.md');
+    const item = {
+      id: stableId(['command', scope, pluginName || projectPath || 'user', name]),
+      type: ItemTypes.COMMAND,
+      scope,
+      origin: { file: full, pluginName },
+      name,
+      namespace: pluginName,
+      body: content,
+    };
+    if (projectPath) item.projectPath = projectPath;
+    items.push(item);
+  }
+  return items;
+}
