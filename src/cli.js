@@ -45,10 +45,7 @@ export function buildCli() {
 }
 
 function printSummary(ir, log) {
-  const counts = ir.items.reduce(
-    (m, it) => ({ ...m, [it.type]: (m[it.type] || 0) + 1 }),
-    {},
-  );
+  const counts = ir.items.reduce((m, it) => ({ ...m, [it.type]: (m[it.type] || 0) + 1 }), {});
   log.info(counts, 'scan summary');
   if (ir.warnings.length) log.warn({ warnings: ir.warnings.length }, 'warnings present');
 }

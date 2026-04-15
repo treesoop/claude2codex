@@ -59,7 +59,10 @@ export async function scanPlugin({
   const innerItems = [];
   if (versionedDir) {
     innerItems.push(
-      ...(await parseSkillsDir(path.join(versionedDir, 'skills'), { scope: 'user', pluginName: name })),
+      ...(await parseSkillsDir(path.join(versionedDir, 'skills'), {
+        scope: 'user',
+        pluginName: name,
+      })),
       ...(await parseCommandsDir(path.join(versionedDir, 'commands'), {
         scope: 'user',
         pluginName: name,
@@ -92,7 +95,10 @@ export async function scanPlugin({
 async function resolveVersionedDir(pluginCacheDir) {
   if (!(await fs.pathExists(pluginCacheDir))) return null;
   const entries = await fs.readdir(pluginCacheDir, { withFileTypes: true });
-  const versions = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort();
+  const versions = entries
+    .filter((e) => e.isDirectory())
+    .map((e) => e.name)
+    .sort();
   if (versions.length === 0) return pluginCacheDir;
   return path.join(pluginCacheDir, versions[versions.length - 1]);
 }

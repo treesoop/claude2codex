@@ -19,9 +19,10 @@ describe('resolvePluginSource', () => {
   });
 
   test('local directory source', () => {
-    expect(
-      resolvePluginSource({ source: { source: 'directory', path: '/tmp/plug' } }),
-    ).toEqual({ type: 'directory', path: '/tmp/plug' });
+    expect(resolvePluginSource({ source: { source: 'directory', path: '/tmp/plug' } })).toEqual({
+      type: 'directory',
+      path: '/tmp/plug',
+    });
   });
 
   test('unknown source returns null', () => {

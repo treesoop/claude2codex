@@ -26,10 +26,7 @@ describe('probeLocalDir', () => {
 
   test('finds README Codex section', async () => {
     const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'pl-'));
-    await fs.writeFile(
-      path.join(tmp, 'README.md'),
-      '# Thing\n\n## Install\n\n## Codex\n\nrun foo',
-    );
+    await fs.writeFile(path.join(tmp, 'README.md'), '# Thing\n\n## Install\n\n## Codex\n\nrun foo');
     const hint = await probeLocalDir(tmp);
     expect(hint.found).toBe(true);
     expect(hint.method).toBe('readme-section');
