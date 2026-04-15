@@ -4,8 +4,12 @@
   "description": "Universal migration tool from Claude Code to OpenAI Codex CLI",
   "private": true,
   "type": "module",
-  "bin": { "cc2codex": "./bin/cc2codex.js" },
-  "engines": { "node": ">=20" },
+  "bin": {
+    "cc2codex": "./bin/cc2codex.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "jest",
     "test:watch": "jest --watch",
@@ -22,8 +26,10 @@
     "proper-lockfile": "^4.1.2"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.4",
     "@types/jest": "^29.5.14",
     "eslint": "^9.15.0",
+    "globals": "^17.5.0",
     "jest": "^29.7.0",
     "prettier": "^3.4.0"
   }
