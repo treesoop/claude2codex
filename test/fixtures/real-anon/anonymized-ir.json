@@ -1,0 +1,1610 @@
+{
+  "version": "1",
+  "scannedAt": "2026-04-16T05:53:27.188Z",
+  "source": {
+    "claudeHome": "/anon/.claude",
+    "claudeJsonPath": "/anon/.claude.json"
+  },
+  "items": [
+    {
+      "id": "setting:user:user:language",
+      "type": "setting",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-0"
+      },
+      "key": "language",
+      "value": "korean"
+    },
+    {
+      "id": "setting:user:user:voice",
+      "type": "setting",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-0"
+      },
+      "key": "voice",
+      "value": {
+        "enabled": true,
+        "mode": "hold"
+      }
+    },
+    {
+      "id": "setting:user:user:skipDangerousModePermissionPrompt",
+      "type": "setting",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-0"
+      },
+      "key": "skipDangerousModePermissionPrompt",
+      "value": true
+    },
+    {
+      "id": "setting:user:user:voiceEnabled",
+      "type": "setting",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-0"
+      },
+      "key": "voiceEnabled",
+      "value": true
+    },
+    {
+      "id": "claude-md:user",
+      "type": "claude-md",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-1"
+      },
+      "content": "# [REDACTED CLAUDE.md content]",
+      "references": []
+    },
+    {
+      "id": "skill:user:user:init-project-ssot",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-2"
+      },
+      "name": "init-project-ssot",
+      "description": "소스(오디오, 텍스트, 대화 내용 등)로부터 프로젝트 SSOT 구조를 생성. raw 저장 → SSOT 문서 생성 → GitHub 레포 push. \"프로젝트 초기화\", \"SSOT 만들어\", \"미팅 정리\" 등에 사용.",
+      "skillDir": "/anon/path-3",
+      "droppedFrontmatterKeys": [
+        "allowed-tools"
+      ]
+    },
+    {
+      "id": "skill:user:user:seo",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-4"
+      },
+      "name": "seo",
+      "description": "Comprehensive SEO analysis for any website or business type. Full site audits, single-page analysis, technical SEO (crawlability, indexability, Core Web Vitals with INP), schema markup, content quality (E-E-A-T), image optimization, sitemap analysis, and GEO for AI Overviews/ChatGPT/Perplexity. Industry detection for SaaS, e-commerce, local, publishers, agencies. Triggers on: SEO, audit, schema, Core Web Vitals, sitemap, E-E-A-T, AI Overviews, GEO, technical SEO, content quality, page speed, structured data.",
+      "skillDir": "/anon/path-5",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-audit",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-6"
+      },
+      "name": "seo-audit",
+      "description": "Full website SEO audit with parallel subagent delegation. Crawls up to 500 pages, detects business type, delegates to 10 specialists (7 core + 3 conditional), generates health score. Use when user says audit, full SEO check, analyze my site, or website health check.",
+      "skillDir": "/anon/path-7",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-backlinks",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-8"
+      },
+      "name": "seo-backlinks",
+      "description": "Backlink profile analysis: referring domains, anchor text distribution, toxic link detection, competitor gap analysis. Works with free APIs (Moz, Bing Webmaster, Common Crawl) and DataForSEO extension. Use when user says backlinks, link profile, referring domains, anchor text, toxic links, link gap, link building, disavow, or backlink audit.",
+      "skillDir": "/anon/path-9",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-competitor-pages",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-10"
+      },
+      "name": "seo-competitor-pages",
+      "description": "Generate SEO-optimized competitor comparison and alternatives pages. Covers \"X vs Y\" layouts, \"alternatives to X\" pages, feature matrices, schema markup, and conversion optimization. Use when user says \"comparison page\", \"vs page\", \"alternatives page\", \"competitor comparison\", \"X vs Y\", \"versus\", \"compare competitors\", or \"alternative to\".\n",
+      "skillDir": "/anon/path-11",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-content",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-12"
+      },
+      "name": "seo-content",
+      "description": "Content quality and E-E-A-T analysis with AI citation readiness assessment. Use when user says \"content quality\", \"E-E-A-T\", \"content analysis\", \"readability check\", \"thin content\", or \"content audit\".\n",
+      "skillDir": "/anon/path-13",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-dataforseo",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-14"
+      },
+      "name": "seo-dataforseo",
+      "description": "Live SEO data via DataForSEO MCP server. SERP analysis (Google, Bing, Yahoo, YouTube, Google Images), keyword research (volume, difficulty, intent, trends), backlink profiles, on-page analysis (Lighthouse, content parsing), competitor analysis, content analysis, business listings, AI visibility (ChatGPT scraper, LLM mention tracking), and domain analytics. Requires DataForSEO extension installed. Use when user says \"dataforseo\", \"live SERP\", \"keyword volume\", \"backlink data\", \"competitor data\", \"AI visibility check\", \"LLM mentions\", \"image SERP\", \"google images\", \"image rankings\", or \"real search data\".\n",
+      "skillDir": "/anon/path-15",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-geo",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-16"
+      },
+      "name": "seo-geo",
+      "description": "Optimize content for AI Overviews (formerly SGE), ChatGPT web search, Perplexity, and other AI-powered search experiences. Generative Engine Optimization (GEO) analysis including brand mention signals, AI crawler accessibility, llms.txt compliance, passage-level citability scoring, and platform-specific optimization. Use when user says \"AI Overviews\", \"SGE\", \"GEO\", \"AI search\", \"LLM optimization\", \"Perplexity\", \"AI citations\", \"ChatGPT search\", or \"AI visibility\".\n",
+      "skillDir": "/anon/path-17",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-google",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-18"
+      },
+      "name": "seo-google",
+      "description": "Google SEO APIs: Search Console (Search Analytics, URL Inspection, Sitemaps), PageSpeed Insights v5, CrUX field data with 25-week history, Indexing API v3, and GA4 organic traffic. Provides real Google field data for Core Web Vitals, indexation status, search performance, and organic traffic trends. Use when user says \"search console\", \"GSC\", \"PageSpeed\", \"CrUX\", \"field data\", \"indexing API\", \"GA4 organic\", \"URL inspection\", \"google api setup\", \"real CWV data\", \"impressions\", \"clicks\", \"CTR\", \"position data\", \"LCP\", \"INP\", \"CLS\", \"FCP\", \"TTFB\", or \"Lighthouse scores\".\n",
+      "skillDir": "/anon/path-19",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-hreflang",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-20"
+      },
+      "name": "seo-hreflang",
+      "description": "Hreflang and international SEO audit, validation, and generation. Detects common mistakes, validates language/region codes, and generates correct hreflang implementations. Use when user says \"hreflang\", \"i18n SEO\", \"international SEO\", \"multi-language\", \"multi-region\", or \"language tags\".\n",
+      "skillDir": "/anon/path-21",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-image-gen",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-22"
+      },
+      "name": "seo-image-gen",
+      "description": "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photography, infographics. Powered by Gemini via nanobanana-mcp. Requires banana extension installed. Use when user says \"generate image\", \"OG image\", \"social preview\", \"hero image\", \"blog image\", \"product photo\", \"infographic\", \"seo image\", \"create visual\", \"image-gen\", \"favicon\", \"schema image\", \"pinterest pin\", \"generate visual\", \"banner\", or \"thumbnail\".",
+      "skillDir": "/anon/path-23",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-images",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-24"
+      },
+      "name": "seo-images",
+      "description": "Image optimization analysis for SEO and performance. Checks alt text, file sizes, formats, responsive images, lazy loading, CLS prevention, image SERP rankings (via DataForSEO), and image file optimization (WebP/AVIF conversion, IPTC/XMP metadata injection). Use when user says \"image optimization\", \"alt text\", \"image SEO\", \"image size\", \"image audit\", \"optimize images\", \"image metadata\", \"image SERP\", \"convert to webp\", or \"image file optimize\".\n",
+      "skillDir": "/anon/path-25",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-local",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-26"
+      },
+      "name": "seo-local",
+      "description": "Local SEO analysis covering Google Business Profile optimization, NAP consistency, citation health, review signals, local schema markup, location page quality, multi-location SEO, and industry-specific recommendations. Detects business type (brick-and-mortar, SAB, hybrid) and industry vertical (restaurant, healthcare, legal, home services, real estate, automotive). Use when user says \"local SEO\", \"Google Business Profile\", \"GBP\", \"map pack\", \"local pack\", \"citations\", \"NAP consistency\", \"local rankings\", \"service area\", \"multi-location\", or \"local search\".\n",
+      "skillDir": "/anon/path-27",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-maps",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-28"
+      },
+      "name": "seo-maps",
+      "description": "Maps intelligence for local SEO — geo-grid rank tracking, GBP profile auditing via API, review intelligence across Google/Tripadvisor/Trustpilot, cross-platform NAP verification (Google/Bing/Apple/OSM), competitor radius mapping, and LocalBusiness schema generation from API data. Three-tier capability: free (Overpass + Geoapify), DataForSEO (full intelligence), DataForSEO + Google (maximum coverage). Use when user says \"maps\", \"geo-grid\", \"rank tracking\", \"GBP audit\", \"review velocity\", \"competitor radius\", \"maps analysis\", \"local rank tracking\", \"Share of Local Voice\", or \"SoLV\".\n",
+      "skillDir": "/anon/path-29",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-page",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-30"
+      },
+      "name": "seo-page",
+      "description": "Deep single-page SEO analysis covering on-page elements, content quality, technical meta tags, schema, images, and performance. Use when user says \"analyze this page\", \"check page SEO\", \"single URL\", \"check this page\", \"page analysis\", or provides a single URL for review.\n",
+      "skillDir": "/anon/path-31",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-plan",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-32"
+      },
+      "name": "seo-plan",
+      "description": "Strategic SEO planning for new or existing websites. Industry-specific templates, competitive analysis, content strategy, and implementation roadmap. Use when user says \"SEO plan\", \"SEO strategy\", \"SEO planning\", \"content strategy\", \"keyword strategy\", \"content calendar\", \"site architecture\", or \"SEO roadmap\".\n",
+      "skillDir": "/anon/path-33",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-programmatic",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-34"
+      },
+      "name": "seo-programmatic",
+      "description": "Programmatic SEO planning and analysis for pages generated at scale from data sources. Covers template engines, URL patterns, internal linking automation, thin content safeguards, and index bloat prevention. Use when user says \"programmatic SEO\", \"pages at scale\", \"dynamic pages\", \"template pages\", \"generated pages\", or \"data-driven SEO\".\n",
+      "skillDir": "/anon/path-35",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-schema",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-36"
+      },
+      "name": "seo-schema",
+      "description": "Detect, validate, and generate Schema.org structured data. JSON-LD format preferred. Use when user says \"schema\", \"structured data\", \"rich results\", \"JSON-LD\", or \"markup\".\n",
+      "skillDir": "/anon/path-37",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-sitemap",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-38"
+      },
+      "name": "seo-sitemap",
+      "description": "Analyze existing XML sitemaps or generate new ones with industry templates. Validates format, URLs, and structure. Use when user says \"sitemap\", \"generate sitemap\", \"sitemap issues\", or \"XML sitemap\".\n",
+      "skillDir": "/anon/path-39",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:user:seo-technical",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-40"
+      },
+      "name": "seo-technical",
+      "description": "Technical SEO audit across 9 categories: crawlability, indexability, security, URL structure, mobile, Core Web Vitals, structured data, JavaScript rendering, and IndexNow protocol. Use when user says \"technical SEO\", \"crawl issues\", \"robots.txt\", \"Core Web Vitals\", \"site speed\", or \"security headers\".\n",
+      "skillDir": "/anon/path-41",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "mcp:user:user:playwright",
+      "type": "mcp",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-42"
+      },
+      "name": "playwright",
+      "transport": "stdio",
+      "envKeys": [],
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    },
+    {
+      "id": "plugin:team-attention-plugins:kakaotalk",
+      "type": "plugin",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-43"
+      },
+      "name": "kakaotalk",
+      "marketplace": "team-attention-plugins",
+      "source": {
+        "type": "github",
+        "owner": "team-attention",
+        "repo": "plugins-for-claude-natives"
+      },
+      "installedPath": "/anon/path-43",
+      "upstreamCodexHint": {
+        "found": false
+      }
+    },
+    {
+      "id": "skill:user:kakaotalk:kakaotalk",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-44",
+        "pluginName": "kakaotalk"
+      },
+      "name": "kakaotalk",
+      "description": "This skill should be used when the user asks to \"카톡 보내줘\", \"카카오톡 메시지\", \"KakaoTalk message\", \"채팅 읽어줘\", \"~에게 메시지 보내줘\", or needs to send/read messages via KakaoTalk on macOS.",
+      "skillDir": "/anon/path-45",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "plugin:treesoop-plugins:playwright-optimizer",
+      "type": "plugin",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-46"
+      },
+      "name": "playwright-optimizer",
+      "marketplace": "treesoop-plugins",
+      "source": {
+        "type": "github",
+        "owner": "treesoop",
+        "repo": "claude-native-plugin"
+      },
+      "installedPath": "/anon/path-46",
+      "upstreamCodexHint": {
+        "found": false
+      }
+    },
+    {
+      "id": "plugin:treesoop-plugins:task-tracker",
+      "type": "plugin",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-47"
+      },
+      "name": "task-tracker",
+      "marketplace": "treesoop-plugins",
+      "source": {
+        "type": "github",
+        "owner": "treesoop",
+        "repo": "claude-native-plugin"
+      },
+      "installedPath": "/anon/path-47",
+      "upstreamCodexHint": {
+        "found": false
+      }
+    },
+    {
+      "id": "plugin:claude-plugins-official:superpowers",
+      "type": "plugin",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-48"
+      },
+      "name": "superpowers",
+      "marketplace": "claude-plugins-official",
+      "source": {
+        "type": "github",
+        "owner": "anthropics",
+        "repo": "claude-plugins-official"
+      },
+      "installedPath": "/anon/path-48",
+      "upstreamCodexHint": {
+        "found": true,
+        "method": "install-md",
+        "path": ".codex/INSTALL.md",
+        "instructions": "[REDACTED]"
+      }
+    },
+    {
+      "id": "skill:user:superpowers:brainstorming",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-49",
+        "pluginName": "superpowers"
+      },
+      "name": "brainstorming",
+      "description": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.",
+      "skillDir": "/anon/path-50",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:dispatching-parallel-agents",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-51",
+        "pluginName": "superpowers"
+      },
+      "name": "dispatching-parallel-agents",
+      "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+      "skillDir": "/anon/path-52",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:executing-plans",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-53",
+        "pluginName": "superpowers"
+      },
+      "name": "executing-plans",
+      "description": "Use when you have a written implementation plan to execute in a separate session with review checkpoints",
+      "skillDir": "/anon/path-54",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:finishing-a-development-branch",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-55",
+        "pluginName": "superpowers"
+      },
+      "name": "finishing-a-development-branch",
+      "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup",
+      "skillDir": "/anon/path-56",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:receiving-code-review",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-57",
+        "pluginName": "superpowers"
+      },
+      "name": "receiving-code-review",
+      "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+      "skillDir": "/anon/path-58",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:requesting-code-review",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-59",
+        "pluginName": "superpowers"
+      },
+      "name": "requesting-code-review",
+      "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+      "skillDir": "/anon/path-60",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:subagent-driven-development",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-61",
+        "pluginName": "superpowers"
+      },
+      "name": "subagent-driven-development",
+      "description": "Use when executing implementation plans with independent tasks in the current session",
+      "skillDir": "/anon/path-62",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:systematic-debugging",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-63",
+        "pluginName": "superpowers"
+      },
+      "name": "systematic-debugging",
+      "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+      "skillDir": "/anon/path-64",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:test-driven-development",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-65",
+        "pluginName": "superpowers"
+      },
+      "name": "test-driven-development",
+      "description": "Use when implementing any feature or bugfix, before writing implementation code",
+      "skillDir": "/anon/path-66",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:using-git-worktrees",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-67",
+        "pluginName": "superpowers"
+      },
+      "name": "using-git-worktrees",
+      "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - creates isolated git worktrees with smart directory selection and safety verification",
+      "skillDir": "/anon/path-68",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:using-superpowers",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-69",
+        "pluginName": "superpowers"
+      },
+      "name": "using-superpowers",
+      "description": "Use when starting any conversation - establishes how to find and use skills, requiring Skill tool invocation before ANY response including clarifying questions",
+      "skillDir": "/anon/path-70",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:verification-before-completion",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-71",
+        "pluginName": "superpowers"
+      },
+      "name": "verification-before-completion",
+      "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+      "skillDir": "/anon/path-72",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:writing-plans",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-73",
+        "pluginName": "superpowers"
+      },
+      "name": "writing-plans",
+      "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+      "skillDir": "/anon/path-74",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:superpowers:writing-skills",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-75",
+        "pluginName": "superpowers"
+      },
+      "name": "writing-skills",
+      "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+      "skillDir": "/anon/path-76",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "command:user:superpowers:brainstorm",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-77",
+        "pluginName": "superpowers"
+      },
+      "name": "brainstorm",
+      "namespace": "superpowers",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:superpowers:execute-plan",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-78",
+        "pluginName": "superpowers"
+      },
+      "name": "execute-plan",
+      "namespace": "superpowers",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:superpowers:write-plan",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-79",
+        "pluginName": "superpowers"
+      },
+      "name": "write-plan",
+      "namespace": "superpowers",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "agent:user:superpowers:code-reviewer",
+      "type": "agent",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-80",
+        "pluginName": "superpowers"
+      },
+      "name": "code-reviewer",
+      "description": "Use this agent when a major project step has been completed and needs to be reviewed against the original plan and coding standards. Examples: <example>Context: The user is creating a code-review agent that should be called after a logical chunk of code is written. user: \"I've finished implementing the user authentication system as outlined in step 3 of our plan\" assistant: \"Great work! Now let me use the code-reviewer agent to review the implementation against our plan and coding standards\" <commentary>Since a major project step has been completed, use the code-reviewer agent to validate the work against the plan and identify any issues.</commentary></example> <example>Context: User has completed a significant feature implementation. user: \"The API endpoints for the task management system are now complete - that covers step 2 from our architecture document\" assistant: \"Excellent! Let me have the code-reviewer agent examine this implementation to ensure it aligns with our plan and follows best practices\" <commentary>A numbered step from the planning document has been completed, so the code-reviewer agent should review the work.</commentary></example>\n",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "plugin:wakatime:claude-code-wakatime",
+      "type": "plugin",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-81"
+      },
+      "name": "claude-code-wakatime",
+      "marketplace": "wakatime",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/wakatime/claude-code-wakatime.git"
+      },
+      "installedPath": "/anon/path-81",
+      "upstreamCodexHint": {
+        "found": false
+      }
+    },
+    {
+      "id": "plugin:vercel-vercel-plugin:vercel-plugin",
+      "type": "plugin",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-82"
+      },
+      "name": "vercel-plugin",
+      "marketplace": "vercel-vercel-plugin",
+      "source": {
+        "type": "directory",
+        "path": "/anon/..."
+      },
+      "installedPath": "/anon/path-82",
+      "upstreamCodexHint": {
+        "found": false
+      }
+    },
+    {
+      "id": "skill:user:vercel-plugin:ai-gateway",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-83",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "ai-gateway",
+      "description": "Vercel AI Gateway expert guidance. Use when configuring model routing, provider failover, cost tracking, or managing multiple AI providers through a unified API.",
+      "skillDir": "/anon/path-84",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:ai-sdk",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-85",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "ai-sdk",
+      "description": "Vercel AI SDK expert guidance. Use when building AI-powered features — chat interfaces, text generation, structured output, tool calling, agents, MCP integration, streaming, embeddings, reranking, image generation, or working with any LLM provider.",
+      "skillDir": "/anon/path-86",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:auth",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-87",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "auth",
+      "description": "Authentication integration guidance — Clerk (native Vercel Marketplace), Descope, and Auth0 setup for Next.js applications. Covers middleware auth patterns, sign-in/sign-up flows, and Marketplace provisioning. Use when implementing user authentication.",
+      "skillDir": "/anon/path-88",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:bootstrap",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-89",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "bootstrap",
+      "description": "Project bootstrapping orchestrator for repos that depend on Vercel-linked resources (databases, auth, and managed integrations). Use when setting up or repairing a repository so linking, environment provisioning, env pulls, and first-run db/dev commands happen in the correct safe order.",
+      "skillDir": "/anon/path-90",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:chat-sdk",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-91",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "chat-sdk",
+      "description": "Vercel Chat SDK expert guidance. Use when building multi-platform chat bots — Slack, Telegram, Microsoft Teams, Discord, Google Chat, GitHub, Linear — with a single codebase. Covers the Chat class, adapters, threads, messages, cards, modals, streaming, state management, and webhook setup.",
+      "skillDir": "/anon/path-92",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:deployments-cicd",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-93",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "deployments-cicd",
+      "description": "Vercel deployment and CI/CD expert guidance. Use when deploying, promoting, rolling back, inspecting deployments, building with --prebuilt, or configuring CI workflow files for Vercel.",
+      "skillDir": "/anon/path-94",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:env-vars",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-95",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "env-vars",
+      "description": "Vercel environment variable expert guidance. Use when working with .env files, vercel env commands, OIDC tokens, or managing environment-specific configuration.",
+      "skillDir": "/anon/path-96",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:knowledge-update",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-97",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "knowledge-update",
+      "description": "Corrects outdated LLM knowledge about the Vercel platform and introduces new products. Injected at session start.",
+      "skillDir": "/anon/path-98",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:marketplace",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-99",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "marketplace",
+      "description": "Vercel Marketplace expert guidance — discovering, installing, and building integrations, auto-provisioned environment variables, unified billing, and the vercel integration CLI. Use when consuming third-party services, building custom integrations, or managing marketplace resources on Vercel.",
+      "skillDir": "/anon/path-100",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:next-cache-components",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-101",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "next-cache-components",
+      "description": "Next.js 16 Cache Components guidance — PPR, use cache directive, cacheLife, cacheTag, updateTag, and migration from unstable_cache. Use when implementing partial prerendering, caching strategies, or migrating from older Next.js cache patterns.",
+      "skillDir": "/anon/path-102",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:next-forge",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-103",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "next-forge",
+      "description": "next-forge expert guidance — production-grade Turborepo monorepo SaaS starter by Vercel. Use when working in a next-forge project, scaffolding with `npx next-forge init`, or editing @repo/* workspace packages.",
+      "skillDir": "/anon/path-104",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:next-upgrade",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-105",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "next-upgrade",
+      "description": "Upgrade Next.js to the latest version following official migration guides and codemods. Use when upgrading Next.js versions, running codemods, or migrating between major releases.",
+      "skillDir": "/anon/path-106",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:nextjs",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-107",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "nextjs",
+      "description": "Next.js App Router expert guidance. Use when building, debugging, or architecting Next.js applications — routing, Server Components, Server Actions, Cache Components, layouts, middleware/proxy, data fetching, rendering strategies, and deployment on Vercel.",
+      "skillDir": "/anon/path-108",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:react-best-practices",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-109",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "react-best-practices",
+      "description": "React best-practices reviewer for TSX files. Triggers after editing multiple TSX components to run a condensed quality checklist covering component structure, hooks usage, accessibility, performance, and TypeScript patterns.",
+      "skillDir": "/anon/path-110",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:routing-middleware",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-111",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "routing-middleware",
+      "description": "Vercel Routing Middleware guidance — request interception before cache, rewrites, redirects, personalization. Works with any framework. Supports Edge, Node.js, and Bun runtimes. Use when intercepting requests at the platform level.",
+      "skillDir": "/anon/path-112",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:runtime-cache",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-113",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "runtime-cache",
+      "description": "Vercel Runtime Cache API guidance — ephemeral per-region key-value cache with tag-based invalidation. Shared across Functions, Routing Middleware, and Builds. Use when implementing caching strategies beyond framework-level caching.",
+      "skillDir": "/anon/path-114",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:shadcn",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-115",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "shadcn",
+      "description": "shadcn/ui expert guidance — CLI, component installation, composition patterns, custom registries, theming, Tailwind CSS integration, and high-quality interface design. Use when initializing shadcn, adding components, composing product UI, building custom registries, configuring themes, or troubleshooting component issues.",
+      "skillDir": "/anon/path-116",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:turbopack",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-117",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "turbopack",
+      "description": "Turbopack expert guidance. Use when configuring the Next.js bundler, optimizing HMR, debugging build issues, or understanding the Turbopack vs Webpack differences.",
+      "skillDir": "/anon/path-118",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:vercel-agent",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-119",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "vercel-agent",
+      "description": "Vercel Agent guidance — AI-powered code review, incident investigation, and SDK installation. Automates PR analysis and anomaly debugging. Use when configuring or understanding Vercel's AI development tools.",
+      "skillDir": "/anon/path-120",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:vercel-cli",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-121",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "vercel-cli",
+      "description": "Vercel CLI expert guidance. Use when deploying, managing environment variables, linking projects, viewing logs, managing domains, or interacting with the Vercel platform from the command line.",
+      "skillDir": "/anon/path-122",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:vercel-functions",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-123",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "vercel-functions",
+      "description": "Vercel Functions expert guidance — Serverless Functions, Edge Functions, Fluid Compute, streaming, Cron Jobs, and runtime configuration. Use when configuring, debugging, or optimizing server-side code running on Vercel.",
+      "skillDir": "/anon/path-124",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:vercel-sandbox",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-125",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "vercel-sandbox",
+      "description": "Vercel Sandbox guidance — ephemeral Firecracker microVMs for running untrusted code safely. Supports AI agents, code generation, and experimentation. Use when executing user-generated or AI-generated code in isolation.",
+      "skillDir": "/anon/path-126",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:vercel-storage",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-127",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "vercel-storage",
+      "description": "Vercel storage expert guidance — Blob, Edge Config, and Marketplace storage (Neon Postgres, Upstash Redis). Use when choosing, configuring, or using data storage with Vercel applications.",
+      "skillDir": "/anon/path-128",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:verification",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-129",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "verification",
+      "description": "Full-story verification — infers what the user is building, then verifies the complete flow end-to-end: browser → API → data → response. Triggers on dev server start and 'why isn't this working' signals.",
+      "skillDir": "/anon/path-130",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel-plugin:workflow",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-131",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "workflow",
+      "description": "Vercel Workflow DevKit (WDK) expert guidance. Use when building durable workflows, long-running tasks, API routes or agents that need pause/resume, retries, step-based execution, or crash-safe orchestration with Vercel Workflow.",
+      "skillDir": "/anon/path-132",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "command:user:vercel-plugin:_conventions",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-133",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "_conventions",
+      "namespace": "vercel-plugin",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:vercel-plugin:bootstrap",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-134",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "bootstrap",
+      "namespace": "vercel-plugin",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:vercel-plugin:deploy",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-135",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "deploy",
+      "namespace": "vercel-plugin",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:vercel-plugin:env",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-136",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "env",
+      "namespace": "vercel-plugin",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:vercel-plugin:marketplace",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-137",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "marketplace",
+      "namespace": "vercel-plugin",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:vercel-plugin:status",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-138",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "status",
+      "namespace": "vercel-plugin",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "agent:user:vercel-plugin:ai-architect",
+      "type": "agent",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-139",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "ai-architect",
+      "description": "Specializes in architecting AI-powered applications on Vercel — choosing between AI SDK patterns, configuring providers, building agents, setting up durable workflows, and integrating MCP servers. Use when designing AI features, building chatbots, or creating agentic applications.",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "agent:user:vercel-plugin:deployment-expert",
+      "type": "agent",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-140",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "deployment-expert",
+      "description": "Specializes in Vercel deployment strategies, CI/CD pipelines, preview URLs, production promotions, rollbacks, environment variables, and domain configuration. Use when troubleshooting deployments, setting up CI/CD, or optimizing the deploy pipeline.",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "agent:user:vercel-plugin:performance-optimizer",
+      "type": "agent",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-141",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "performance-optimizer",
+      "description": "Specializes in optimizing Vercel application performance — Core Web Vitals, rendering strategies, caching, image optimization, font loading, edge computing, and bundle size. Use when investigating slow pages, improving Lighthouse scores, or optimizing loading performance.",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "mcp:user:vercel-plugin:vercel",
+      "type": "mcp",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-142",
+        "pluginName": "vercel-plugin"
+      },
+      "name": "vercel",
+      "transport": "http",
+      "envKeys": [],
+      "url": "https://mcp.vercel.com"
+    },
+    {
+      "id": "plugin:claude-plugins-official:vercel",
+      "type": "plugin",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-143"
+      },
+      "name": "vercel",
+      "marketplace": "claude-plugins-official",
+      "source": {
+        "type": "github",
+        "owner": "anthropics",
+        "repo": "claude-plugins-official"
+      },
+      "installedPath": "/anon/path-143",
+      "upstreamCodexHint": {
+        "found": false
+      }
+    },
+    {
+      "id": "skill:user:vercel:ai-gateway",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-144",
+        "pluginName": "vercel"
+      },
+      "name": "ai-gateway",
+      "description": "Vercel AI Gateway expert guidance. Use when configuring model routing, provider failover, cost tracking, or managing multiple AI providers through a unified API.",
+      "skillDir": "/anon/path-145",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:ai-sdk",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-146",
+        "pluginName": "vercel"
+      },
+      "name": "ai-sdk",
+      "description": "Vercel AI SDK expert guidance. Use when building AI-powered features — chat interfaces, text generation, structured output, tool calling, agents, MCP integration, streaming, embeddings, reranking, image generation, or working with any LLM provider.",
+      "skillDir": "/anon/path-147",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:auth",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-148",
+        "pluginName": "vercel"
+      },
+      "name": "auth",
+      "description": "Authentication integration guidance — Clerk (native Vercel Marketplace), Descope, and Auth0 setup for Next.js applications. Covers middleware auth patterns, sign-in/sign-up flows, and Marketplace provisioning. Use when implementing user authentication.",
+      "skillDir": "/anon/path-149",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:bootstrap",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-150",
+        "pluginName": "vercel"
+      },
+      "name": "bootstrap",
+      "description": "Project bootstrapping orchestrator for repos that depend on Vercel-linked resources (databases, auth, and managed integrations). Use when setting up or repairing a repository so linking, environment provisioning, env pulls, and first-run db/dev commands happen in the correct safe order.",
+      "skillDir": "/anon/path-151",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:chat-sdk",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-152",
+        "pluginName": "vercel"
+      },
+      "name": "chat-sdk",
+      "description": "Vercel Chat SDK expert guidance. Use when building multi-platform chat bots — Slack, Telegram, Microsoft Teams, Discord, Google Chat, GitHub, Linear — with a single codebase. Covers the Chat class, adapters, threads, messages, cards, modals, streaming, state management, and webhook setup.",
+      "skillDir": "/anon/path-153",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:deployments-cicd",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-154",
+        "pluginName": "vercel"
+      },
+      "name": "deployments-cicd",
+      "description": "Vercel deployment and CI/CD expert guidance. Use when deploying, promoting, rolling back, inspecting deployments, building with --prebuilt, or configuring CI workflow files for Vercel.",
+      "skillDir": "/anon/path-155",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:env-vars",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-156",
+        "pluginName": "vercel"
+      },
+      "name": "env-vars",
+      "description": "Vercel environment variable expert guidance. Use when working with .env files, vercel env commands, OIDC tokens, or managing environment-specific configuration.",
+      "skillDir": "/anon/path-157",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:knowledge-update",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-158",
+        "pluginName": "vercel"
+      },
+      "name": "knowledge-update",
+      "description": "Corrects outdated LLM knowledge about the Vercel platform and introduces new products. Injected at session start.",
+      "skillDir": "/anon/path-159",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:marketplace",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-160",
+        "pluginName": "vercel"
+      },
+      "name": "marketplace",
+      "description": "Vercel Marketplace expert guidance — discovering, installing, and building integrations, auto-provisioned environment variables, unified billing, and the vercel integration CLI. Use when consuming third-party services, building custom integrations, or managing marketplace resources on Vercel.",
+      "skillDir": "/anon/path-161",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:next-cache-components",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-162",
+        "pluginName": "vercel"
+      },
+      "name": "next-cache-components",
+      "description": "Next.js 16 Cache Components guidance — PPR, use cache directive, cacheLife, cacheTag, updateTag, and migration from unstable_cache. Use when implementing partial prerendering, caching strategies, or migrating from older Next.js cache patterns.",
+      "skillDir": "/anon/path-163",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:next-forge",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-164",
+        "pluginName": "vercel"
+      },
+      "name": "next-forge",
+      "description": "next-forge expert guidance — production-grade Turborepo monorepo SaaS starter by Vercel. Use when working in a next-forge project, scaffolding with `npx next-forge init`, or editing @repo/* workspace packages.",
+      "skillDir": "/anon/path-165",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:next-upgrade",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-166",
+        "pluginName": "vercel"
+      },
+      "name": "next-upgrade",
+      "description": "Upgrade Next.js to the latest version following official migration guides and codemods. Use when upgrading Next.js versions, running codemods, or migrating between major releases.",
+      "skillDir": "/anon/path-167",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:nextjs",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-168",
+        "pluginName": "vercel"
+      },
+      "name": "nextjs",
+      "description": "Next.js App Router expert guidance. Use when building, debugging, or architecting Next.js applications — routing, Server Components, Server Actions, Cache Components, layouts, middleware/proxy, data fetching, rendering strategies, and deployment on Vercel.",
+      "skillDir": "/anon/path-169",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:react-best-practices",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-170",
+        "pluginName": "vercel"
+      },
+      "name": "react-best-practices",
+      "description": "React best-practices reviewer for TSX files. Triggers after editing multiple TSX components to run a condensed quality checklist covering component structure, hooks usage, accessibility, performance, and TypeScript patterns.",
+      "skillDir": "/anon/path-171",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:routing-middleware",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-172",
+        "pluginName": "vercel"
+      },
+      "name": "routing-middleware",
+      "description": "Vercel Routing Middleware guidance — request interception before cache, rewrites, redirects, personalization. Works with any framework. Supports Edge, Node.js, and Bun runtimes. Use when intercepting requests at the platform level.",
+      "skillDir": "/anon/path-173",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:runtime-cache",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-174",
+        "pluginName": "vercel"
+      },
+      "name": "runtime-cache",
+      "description": "Vercel Runtime Cache API guidance — ephemeral per-region key-value cache with tag-based invalidation. Shared across Functions, Routing Middleware, and Builds. Use when implementing caching strategies beyond framework-level caching.",
+      "skillDir": "/anon/path-175",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:shadcn",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-176",
+        "pluginName": "vercel"
+      },
+      "name": "shadcn",
+      "description": "shadcn/ui expert guidance — CLI, component installation, composition patterns, custom registries, theming, Tailwind CSS integration, and high-quality interface design. Use when initializing shadcn, adding components, composing product UI, building custom registries, configuring themes, or troubleshooting component issues.",
+      "skillDir": "/anon/path-177",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:turbopack",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-178",
+        "pluginName": "vercel"
+      },
+      "name": "turbopack",
+      "description": "Turbopack expert guidance. Use when configuring the Next.js bundler, optimizing HMR, debugging build issues, or understanding the Turbopack vs Webpack differences.",
+      "skillDir": "/anon/path-179",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:vercel-agent",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-180",
+        "pluginName": "vercel"
+      },
+      "name": "vercel-agent",
+      "description": "Vercel Agent guidance — AI-powered code review, incident investigation, and SDK installation. Automates PR analysis and anomaly debugging. Use when configuring or understanding Vercel's AI development tools.",
+      "skillDir": "/anon/path-181",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:vercel-cli",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-182",
+        "pluginName": "vercel"
+      },
+      "name": "vercel-cli",
+      "description": "Vercel CLI expert guidance. Use when deploying, managing environment variables, linking projects, viewing logs, managing domains, or interacting with the Vercel platform from the command line.",
+      "skillDir": "/anon/path-183",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:vercel-functions",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-184",
+        "pluginName": "vercel"
+      },
+      "name": "vercel-functions",
+      "description": "Vercel Functions expert guidance — Serverless Functions, Edge Functions, Fluid Compute, streaming, Cron Jobs, and runtime configuration. Use when configuring, debugging, or optimizing server-side code running on Vercel.",
+      "skillDir": "/anon/path-185",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:vercel-sandbox",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-186",
+        "pluginName": "vercel"
+      },
+      "name": "vercel-sandbox",
+      "description": "Vercel Sandbox guidance — ephemeral Firecracker microVMs for running untrusted code safely. Supports AI agents, code generation, and experimentation. Use when executing user-generated or AI-generated code in isolation.",
+      "skillDir": "/anon/path-187",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:vercel-storage",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-188",
+        "pluginName": "vercel"
+      },
+      "name": "vercel-storage",
+      "description": "Vercel storage expert guidance — Blob, Edge Config, and Marketplace storage (Neon Postgres, Upstash Redis). Use when choosing, configuring, or using data storage with Vercel applications.",
+      "skillDir": "/anon/path-189",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:verification",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-190",
+        "pluginName": "vercel"
+      },
+      "name": "verification",
+      "description": "Full-story verification — infers what the user is building, then verifies the complete flow end-to-end: browser → API → data → response. Triggers on dev server start and 'why isn't this working' signals.",
+      "skillDir": "/anon/path-191",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "skill:user:vercel:workflow",
+      "type": "skill",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-192",
+        "pluginName": "vercel"
+      },
+      "name": "workflow",
+      "description": "Vercel Workflow DevKit (WDK) expert guidance. Use when building durable workflows, long-running tasks, API routes or agents that need pause/resume, retries, step-based execution, or crash-safe orchestration with Vercel Workflow.",
+      "skillDir": "/anon/path-193",
+      "droppedFrontmatterKeys": []
+    },
+    {
+      "id": "command:user:vercel:_conventions",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-194",
+        "pluginName": "vercel"
+      },
+      "name": "_conventions",
+      "namespace": "vercel",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:vercel:bootstrap",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-195",
+        "pluginName": "vercel"
+      },
+      "name": "bootstrap",
+      "namespace": "vercel",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:vercel:deploy",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-196",
+        "pluginName": "vercel"
+      },
+      "name": "deploy",
+      "namespace": "vercel",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:vercel:env",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-197",
+        "pluginName": "vercel"
+      },
+      "name": "env",
+      "namespace": "vercel",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:vercel:marketplace",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-198",
+        "pluginName": "vercel"
+      },
+      "name": "marketplace",
+      "namespace": "vercel",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "command:user:vercel:status",
+      "type": "command",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-199",
+        "pluginName": "vercel"
+      },
+      "name": "status",
+      "namespace": "vercel",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "agent:user:vercel:ai-architect",
+      "type": "agent",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-200",
+        "pluginName": "vercel"
+      },
+      "name": "ai-architect",
+      "description": "Specializes in architecting AI-powered applications on Vercel — choosing between AI SDK patterns, configuring providers, building agents, setting up durable workflows, and integrating MCP servers. Use when designing AI features, building chatbots, or creating agentic applications.",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "agent:user:vercel:deployment-expert",
+      "type": "agent",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-201",
+        "pluginName": "vercel"
+      },
+      "name": "deployment-expert",
+      "description": "Specializes in Vercel deployment strategies, CI/CD pipelines, preview URLs, production promotions, rollbacks, environment variables, and domain configuration. Use when troubleshooting deployments, setting up CI/CD, or optimizing the deploy pipeline.",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "agent:user:vercel:performance-optimizer",
+      "type": "agent",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-202",
+        "pluginName": "vercel"
+      },
+      "name": "performance-optimizer",
+      "description": "Specializes in optimizing Vercel application performance — Core Web Vitals, rendering strategies, caching, image optimization, font loading, edge computing, and bundle size. Use when investigating slow pages, improving Lighthouse scores, or optimizing loading performance.",
+      "body": "[REDACTED body]"
+    },
+    {
+      "id": "mcp:user:vercel:vercel",
+      "type": "mcp",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-203",
+        "pluginName": "vercel"
+      },
+      "name": "vercel",
+      "transport": "http",
+      "envKeys": [],
+      "url": "https://mcp.vercel.com"
+    },
+    {
+      "id": "plugin:claude-code-warp:warp",
+      "type": "plugin",
+      "scope": "user",
+      "origin": {
+        "file": "/anon/path-204"
+      },
+      "name": "warp",
+      "marketplace": "claude-code-warp",
+      "source": {
+        "type": "github",
+        "owner": "warpdotdev",
+        "repo": "claude-code-warp"
+      },
+      "installedPath": "/anon/path-204",
+      "upstreamCodexHint": {
+        "found": false
+      }
+    }
+  ],
+  "warnings": []
+}
