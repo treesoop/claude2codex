@@ -1,4 +1,5 @@
 import { expandHome } from '../utils/path-resolver.js';
+import { mcpConverter } from './mcp.js';
 
 const CONVERTER_ORDER = [
   'plugin', 'mcp', 'skill', 'command', 'agent', 'hook', 'permission', 'settings', 'claude-md',
@@ -36,5 +37,5 @@ export function convertAll(ir, { codexHome, agentsSkillsHome, mergeMode = 'merge
 }
 
 function loadConverters() {
-  return {};
+  return { mcp: mcpConverter };
 }
