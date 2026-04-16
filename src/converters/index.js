@@ -22,7 +22,10 @@ const CONVERTER_ORDER = [
   'claude-md',
 ];
 
-export function convertAll(ir, { codexHome, agentsSkillsHome, mergeMode = 'merge', only, skip } = {}) {
+export function convertAll(
+  ir,
+  { codexHome, agentsSkillsHome, mergeMode = 'merge', only, skip } = {},
+) {
   const home = codexHome || expandHome('~/.codex');
   const skillsHome = agentsSkillsHome || path.join(path.dirname(home), '.agents', 'skills');
   const ctx = { codexHome: home, agentsSkillsHome: skillsHome, mergeMode };

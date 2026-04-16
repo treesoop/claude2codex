@@ -4,8 +4,12 @@ import path from 'node:path';
 
 describe('cc2codex rollback (e2e)', () => {
   let setup;
-  beforeEach(async () => { setup = await createTempSetup(); });
-  afterEach(async () => { await fs.remove(setup.tmp); });
+  beforeEach(async () => {
+    setup = await createTempSetup();
+  });
+  afterEach(async () => {
+    await fs.remove(setup.tmp);
+  });
 
   test('rollback after migrate restores state', () => {
     run(`migrate ${flags(setup)} --yes 2>&1`);

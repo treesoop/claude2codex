@@ -8,7 +8,7 @@ const fixturePath = path.resolve(__dirname, '../fixtures/real-anon/anonymized-ir
 describe('real-setup regression', () => {
   test('anonymized IR has expected item types', async () => {
     const ir = JSON.parse(await fs.readFile(fixturePath, 'utf8'));
-    const types = new Set(ir.items.map(i => i.type));
+    const types = new Set(ir.items.map((i) => i.type));
     expect(types.has('mcp')).toBe(true);
     expect(types.has('skill')).toBe(true);
     expect(types.has('plugin')).toBe(true);

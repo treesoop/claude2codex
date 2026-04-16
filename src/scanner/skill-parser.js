@@ -14,7 +14,10 @@ const CC_ONLY_KEYS = new Set([
   'effort',
 ]);
 
-export async function parseSkillsDir(dir, { scope, projectPath, pluginName, originFile, warnings } = {}) {
+export async function parseSkillsDir(
+  dir,
+  { scope, projectPath, pluginName, originFile, warnings } = {},
+) {
   if (!(await fs.pathExists(dir))) return [];
   const entries = await fs.readdir(dir, { withFileTypes: true });
   const items = [];
@@ -28,7 +31,12 @@ export async function parseSkillsDir(dir, { scope, projectPath, pluginName, orig
     try {
       ({ data } = matter(raw));
     } catch {
-      if (warnings) warnings.push({ severity: 'warn', code: 'FRONTMATTER_PARSE', message: `failed to parse frontmatter: ${skillMd}` });
+      if (warnings)
+        warnings.push({
+          severity: 'warn',
+          code: 'FRONTMATTER_PARSE',
+          message: `failed to parse frontmatter: ${skillMd}`,
+        });
       data = {};
     }
     const dropped = Object.keys(data).filter((k) => CC_ONLY_KEYS.has(k));

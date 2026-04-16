@@ -3,8 +3,12 @@ import fs from 'fs-extra';
 
 describe('cc2codex scan (e2e)', () => {
   let setup;
-  beforeEach(async () => { setup = await createTempSetup(); });
-  afterEach(async () => { await fs.remove(setup.tmp); });
+  beforeEach(async () => {
+    setup = await createTempSetup();
+  });
+  afterEach(async () => {
+    await fs.remove(setup.tmp);
+  });
 
   test('outputs scan summary to stderr and writes IR', () => {
     const output = run(`scan ${flags(setup)} 2>&1`);
@@ -24,9 +28,14 @@ describe('cc2codex scan (e2e)', () => {
       buffer += line + '\n';
       try {
         const parsed = JSON.parse(buffer);
-        if (parsed.version) { ir = parsed; break; }
+        if (parsed.version) {
+          ir = parsed;
+          break;
+        }
         buffer = '';
-      } catch { /* not yet complete */ }
+      } catch {
+        /* not yet complete */
+      }
     }
     expect(ir).toBeDefined();
     expect(ir.version).toBe('1');

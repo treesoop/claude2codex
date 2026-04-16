@@ -3,6 +3,7 @@
   "version": "0.1.0-alpha.0",
   "description": "Universal migration tool from Claude Code to OpenAI Codex CLI",
   "type": "module",
+  "files": ["bin", "src", "README.md", "LICENSE"],
   "bin": {
     "cc2codex": "./bin/cc2codex.js"
   },
