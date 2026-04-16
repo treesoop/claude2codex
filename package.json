@@ -2,7 +2,6 @@
   "name": "cc2codex",
   "version": "0.1.0-alpha.0",
   "description": "Universal migration tool from Claude Code to OpenAI Codex CLI",
-  "private": true,
   "type": "module",
   "bin": {
     "cc2codex": "./bin/cc2codex.js"
