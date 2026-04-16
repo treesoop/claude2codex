@@ -7,10 +7,12 @@ export const agentConverter = {
     return item.type === 'agent';
   },
   convert(item, ctx) {
+    const rawDesc = item.description || 'Converted from Claude Code subagent';
+    const shortDesc = rawDesc.split('\n')[0].slice(0, 200).replace(/"/g, '\\"');
     const skillMd = [
       '---',
       `name: agent-${item.name}`,
-      `description: ${item.description || 'Converted from Claude Code subagent'}`,
+      `description: "${shortDesc}"`,
       '---',
       '',
       item.body,
