@@ -85,13 +85,13 @@ export function buildCli() {
         network: opts.network !== false,
       });
 
-      const { changes, losses } = convertAll(ir, { codexHome: globals.codexHome });
-      const filtered = filterChanges(changes, globals);
+      const convOpts = buildConvertOpts(globals);
+      const { changes, losses } = convertAll(ir, { codexHome: globals.codexHome, ...convOpts });
 
       if (globals.json) {
-        process.stdout.write(JSON.stringify({ changes: filtered, losses }, null, 2) + '\n');
+        process.stdout.write(JSON.stringify({ changes, losses }, null, 2) + '\n');
       } else {
-        const plan = formatPlan(filtered, losses);
+        const plan = formatPlan(changes, losses);
         if (plan) process.stdout.write(plan + '\n');
 
         const secrets = extractSecrets(ir);
@@ -100,10 +100,10 @@ export function buildCli() {
           for (const s of secrets) process.stdout.write(`  export ${s}="..."\n`);
         }
 
-        process.stdout.write(`\n${filtered.length} change(s), ${losses.length} loss(es)\n`);
+        process.stdout.write(`\n${changes.length} change(s), ${losses.length} loss(es)\n`);
       }
 
-      process.exitCode = filtered.length > 0 ? 1 : 0;
+      process.exitCode = changes.length > 0 ? 1 : 0;
     });
 
   /* ── migrate ──────────────────────────────────────── */
@@ -124,33 +124,33 @@ export function buildCli() {
         network: opts.network !== false,
       });
 
-      const { changes, losses } = convertAll(ir, { codexHome: globals.codexHome });
-      const filtered = filterChanges(changes, globals);
+      const convOpts = buildConvertOpts(globals);
+      const { changes, losses } = convertAll(ir, { codexHome: globals.codexHome, ...convOpts });
 
-      const plan = formatPlan(filtered, losses);
+      const plan = formatPlan(changes, losses);
       if (plan) process.stderr.write(plan + '\n');
-      process.stderr.write(`\n${filtered.length} change(s), ${losses.length} loss(es)\n`);
+      process.stderr.write(`\n${changes.length} change(s), ${losses.length} loss(es)\n`);
 
-      if (filtered.length === 0) {
+      if (changes.length === 0) {
         log.info('nothing to migrate');
         return;
       }
 
       if (!globals.yes) {
-        const ok = await confirm(`Apply ${filtered.length} changes?`);
+        const ok = await confirm(`Apply ${changes.length} changes?`);
         if (!ok) {
           log.info('aborted');
           return;
         }
       }
 
-      const snapshot = await applyWithSnapshot(filtered, {
+      const snapshot = await applyWithSnapshot(changes, {
         codexHome: globals.codexHome,
         overwrite: globals.overwrite,
       });
       log.info({ snapshot: snapshot.dir }, 'snapshot created');
 
-      const errors = await verifyChanges(filtered);
+      const errors = await verifyChanges(changes);
       if (errors.length) {
         log.warn({ errors }, 'verification found issues');
       } else {
@@ -159,7 +159,7 @@ export function buildCli() {
 
       const secrets = extractSecrets(ir);
       const report = generateReport({
-        changes: filtered,
+        changes: changes,
         losses,
         secrets,
         timestamp: new Date().toISOString(),
@@ -317,17 +317,11 @@ function printSummary(ir, log) {
   if (ir.warnings.length) log.warn({ warnings: ir.warnings.length }, 'warnings present');
 }
 
-function filterChanges(changes, globals) {
-  let filtered = changes;
-  if (globals.only) {
-    const types = globals.only.split(',').map((t) => t.trim());
-    filtered = filtered.filter((c) => types.includes(c.itemType));
-  }
-  if (globals.skip) {
-    const types = globals.skip.split(',').map((t) => t.trim());
-    filtered = filtered.filter((c) => !types.includes(c.itemType));
-  }
-  return filtered;
+function buildConvertOpts(globals) {
+  const opts = {};
+  if (globals.only) opts.only = globals.only.split(',').map((t) => t.trim());
+  if (globals.skip) opts.skip = globals.skip.split(',').map((t) => t.trim());
+  return opts;
 }
 
 export async function main(argv) {

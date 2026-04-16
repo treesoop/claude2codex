@@ -21,7 +21,7 @@ const CONVERTER_ORDER = [
   'claude-md',
 ];
 
-export function convertAll(ir, { codexHome, agentsSkillsHome, mergeMode = 'merge' } = {}) {
+export function convertAll(ir, { codexHome, agentsSkillsHome, mergeMode = 'merge', only, skip } = {}) {
   const home = codexHome || expandHome('~/.codex');
   const skillsHome = agentsSkillsHome || expandHome('~/.agents/skills');
   const ctx = { codexHome: home, agentsSkillsHome: skillsHome, mergeMode };
@@ -31,6 +31,8 @@ export function convertAll(ir, { codexHome, agentsSkillsHome, mergeMode = 'merge
   const converters = loadConverters();
 
   for (const converterName of CONVERTER_ORDER) {
+    if (only && !only.includes(converterName)) continue;
+    if (skip && skip.includes(converterName)) continue;
     const converter = converters[converterName];
     if (!converter) continue;
     const matching = ir.items.filter((item) => converter.canHandle(item));
