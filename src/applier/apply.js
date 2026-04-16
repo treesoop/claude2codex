@@ -6,8 +6,11 @@ import { mergeMarkdown } from './markdown-merge.js';
 import { createSnapshot, rollbackFromSnapshot } from './snapshot.js';
 
 export async function applyChanges(changes, { codexHome: _codexHome, overwrite = false } = {}) {
+  const created = new Set();
   for (const change of changes) {
+    if (change.op === 'create' && created.has(change.path)) continue;
     await applyOne(change, { overwrite });
+    if (change.op === 'create') created.add(change.path);
   }
 }
 
@@ -38,6 +41,9 @@ async function applyOne(change, { overwrite }) {
       break;
     }
     case 'copy': {
+      const fromReal = await fs.realpath(change.from).catch(() => change.from);
+      const toReal = await fs.realpath(change.to).catch(() => change.to);
+      if (fromReal === toReal) break;
       if ((await fs.pathExists(change.to)) && !overwrite) return;
       await fs.ensureDir(path.dirname(change.to));
       await fs.copy(change.from, change.to, { overwrite });
