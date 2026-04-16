@@ -55,6 +55,9 @@ export async function scanPlugin({
       pluginItem.upstreamCodexHint = { found: false };
     }
   }
+  if (!pluginItem.upstreamCodexHint?.found && versionedDir) {
+    pluginItem.upstreamCodexHint = await probeLocalDir(versionedDir);
+  }
 
   const innerItems = [];
   if (versionedDir) {
