@@ -35,7 +35,7 @@ describe('full migrate pipeline', () => {
     });
 
     const skillsHome = path.join(workDir, '.agents', 'skills');
-    const { changes, losses } = convertAll(ir, { codexHome, agentsSkillsHome: skillsHome });
+    const { changes } = convertAll(ir, { codexHome, agentsSkillsHome: skillsHome });
     expect(changes.length).toBeGreaterThan(0);
 
     const snapshot = await applyWithSnapshot(changes, { codexHome });

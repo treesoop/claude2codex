@@ -11,7 +11,11 @@ export function formatPlan(changes, losses) {
     lines.push(`${p.padEnd(60)} ${ops}`);
     for (const ch of chs) {
       if (ch.format === 'toml' && ch.content) {
-        const preview = ch.content.split('\n').slice(0, 3).map((l) => `  + ${l}`).join('\n');
+        const preview = ch.content
+          .split('\n')
+          .slice(0, 3)
+          .map((l) => `  + ${l}`)
+          .join('\n');
         lines.push(preview);
       }
     }

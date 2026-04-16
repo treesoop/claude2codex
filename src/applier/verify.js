@@ -12,8 +12,11 @@ export async function verifyChanges(changes) {
       continue;
     }
     if (ch.format === 'toml') {
-      try { TOML.parse(await fs.readFile(target, 'utf8')); }
-      catch (e) { errors.push(`TOML parse error in ${target}: ${e.message}`); }
+      try {
+        TOML.parse(await fs.readFile(target, 'utf8'));
+      } catch (e) {
+        errors.push(`TOML parse error in ${target}: ${e.message}`);
+      }
     }
   }
   return errors;

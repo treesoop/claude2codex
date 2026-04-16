@@ -6,8 +6,12 @@ describe('plugin converter', () => {
 
   test('self-install plugin with codex-dir emits clone', () => {
     const item = {
-      id: 'plugin:mk:superpowers', type: 'plugin', scope: 'user', origin: { file: '/x' },
-      name: 'superpowers', marketplace: 'mk',
+      id: 'plugin:mk:superpowers',
+      type: 'plugin',
+      scope: 'user',
+      origin: { file: '/x' },
+      name: 'superpowers',
+      marketplace: 'mk',
       source: { type: 'github', owner: 'obra', repo: 'superpowers' },
       installedPath: '/cache/sp',
       upstreamCodexHint: { found: true, method: 'codex-dir', path: '.codex/' },
@@ -21,8 +25,12 @@ describe('plugin converter', () => {
 
   test('plugin without hint emits info loss', () => {
     const item = {
-      id: 'plugin:mk:unknown', type: 'plugin', scope: 'user', origin: { file: '/x' },
-      name: 'unknown', marketplace: 'mk',
+      id: 'plugin:mk:unknown',
+      type: 'plugin',
+      scope: 'user',
+      origin: { file: '/x' },
+      name: 'unknown',
+      marketplace: 'mk',
       source: { type: 'github', owner: 'foo', repo: 'bar' },
       installedPath: '/x',
       upstreamCodexHint: { found: false },

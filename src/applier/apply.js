@@ -24,7 +24,8 @@ async function applyOne(change, { overwrite }) {
     case 'merge': {
       await fs.ensureDir(path.dirname(change.path));
       const existing = (await fs.pathExists(change.path))
-        ? await fs.readFile(change.path, 'utf8') : '';
+        ? await fs.readFile(change.path, 'utf8')
+        : '';
       let merged;
       if (change.format === 'toml') {
         merged = mergeToml(existing, change.content, change.strategy);
@@ -65,7 +66,8 @@ async function applyOne(change, { overwrite }) {
     case 'append': {
       await fs.ensureDir(path.dirname(change.path));
       const existing = (await fs.pathExists(change.path))
-        ? await fs.readFile(change.path, 'utf8') : '';
+        ? await fs.readFile(change.path, 'utf8')
+        : '';
       await atomicWriteFile(change.path, existing + '\n' + change.content);
       break;
     }
@@ -84,7 +86,9 @@ export async function applyWithSnapshot(changes, { codexHome, overwrite = false 
   const snapshot = await createSnapshot({ codexHome, touchedPaths, changes });
   try {
     await applyChanges(changes, { codexHome, overwrite });
-    const manifest = JSON.parse(await fs.readFile(path.join(snapshot.dir, 'manifest.json'), 'utf8'));
+    const manifest = JSON.parse(
+      await fs.readFile(path.join(snapshot.dir, 'manifest.json'), 'utf8'),
+    );
     manifest.status = 'applied';
     await fs.writeFile(path.join(snapshot.dir, 'manifest.json'), JSON.stringify(manifest, null, 2));
     return snapshot;

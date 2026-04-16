@@ -6,9 +6,12 @@ describe('claude-md converter', () => {
 
   test('user-scope appends to AGENTS.md with markers', () => {
     const item = {
-      id: 'claude-md:user', type: 'claude-md', scope: 'user',
+      id: 'claude-md:user',
+      type: 'claude-md',
+      scope: 'user',
       origin: { file: '/home/.claude/CLAUDE.md' },
-      content: '# My rules\nfollow them', references: ['/home/.claude/profile.md'],
+      content: '# My rules\nfollow them',
+      references: ['/home/.claude/profile.md'],
     };
     const result = claudeMdConverter.convert(item, ctx);
     const merge = result.find((c) => c.op === 'merge' && c.format === 'markdown');
@@ -22,8 +25,13 @@ describe('claude-md converter', () => {
 
   test('project-scope targets project AGENTS.md', () => {
     const item = {
-      id: 'claude-md:project:/proj', type: 'claude-md', scope: 'project', projectPath: '/proj',
-      origin: { file: '/proj/CLAUDE.md' }, content: 'proj rules', references: [],
+      id: 'claude-md:project:/proj',
+      type: 'claude-md',
+      scope: 'project',
+      projectPath: '/proj',
+      origin: { file: '/proj/CLAUDE.md' },
+      content: 'proj rules',
+      references: [],
     };
     const result = claudeMdConverter.convert(item, ctx);
     expect(result.find((c) => c.op === 'merge').path).toBe('/proj/AGENTS.md');

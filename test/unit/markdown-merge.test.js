@@ -20,7 +20,8 @@ describe('mergeMarkdown', () => {
   });
 
   test('preserves user content outside markers', () => {
-    const doc = '# Custom\nmy rules\n\n<!-- cc2codex:begin -->\nold\n<!-- cc2codex:end -->\n\n# Footer\nfooter';
+    const doc =
+      '# Custom\nmy rules\n\n<!-- cc2codex:begin -->\nold\n<!-- cc2codex:end -->\n\n# Footer\nfooter';
     const result = mergeMarkdown(doc, 'new content');
     expect(result).toContain('# Custom\nmy rules');
     expect(result).toContain('new content');

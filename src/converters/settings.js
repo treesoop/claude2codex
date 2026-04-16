@@ -12,15 +12,21 @@ const SETTING_MAP = {
 
 export const settingsConverter = {
   name: 'settings',
-  canHandle(item) { return item.type === 'setting'; },
+  canHandle(item) {
+    return item.type === 'setting';
+  },
   convert(item, ctx) {
     const handler = SETTING_MAP[item.key];
     if (!handler) return [];
     const mapped = handler(item.value);
     if (!mapped) return [];
-    return [createChange('merge', {
-      path: path.join(ctx.codexHome, 'config.toml'),
-      format: 'toml', content: mapped.toml, strategy: 'deep-merge',
-    })];
+    return [
+      createChange('merge', {
+        path: path.join(ctx.codexHome, 'config.toml'),
+        format: 'toml',
+        content: mapped.toml,
+        strategy: 'deep-merge',
+      }),
+    ];
   },
 };

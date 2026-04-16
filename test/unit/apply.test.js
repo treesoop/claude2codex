@@ -10,8 +10,20 @@ describe('applyChanges', () => {
     await fs.ensureDir(codexHome);
     const changes = [
       { op: 'create', path: path.join(codexHome, 'prompts', 'hello.md'), content: '# Hello' },
-      { op: 'merge', path: path.join(codexHome, 'config.toml'), format: 'toml', content: '[features]\nmulti_agent = true\n', strategy: 'deep-merge' },
-      { op: 'merge', path: path.join(codexHome, 'AGENTS.md'), format: 'markdown', content: '## From CC\nrules', strategy: 'append-section' },
+      {
+        op: 'merge',
+        path: path.join(codexHome, 'config.toml'),
+        format: 'toml',
+        content: '[features]\nmulti_agent = true\n',
+        strategy: 'deep-merge',
+      },
+      {
+        op: 'merge',
+        path: path.join(codexHome, 'AGENTS.md'),
+        format: 'markdown',
+        content: '## From CC\nrules',
+        strategy: 'append-section',
+      },
     ];
     await applyChanges(changes, { codexHome, overwrite: false });
     expect(await fs.readFile(path.join(codexHome, 'prompts', 'hello.md'), 'utf8')).toBe('# Hello');
@@ -27,7 +39,10 @@ describe('applyChanges', () => {
     const target = path.join(tmp, 'file.md');
     await fs.writeFile(target, 'existing');
     await expect(
-      applyChanges([{ op: 'create', path: target, content: 'new' }], { codexHome: tmp, overwrite: false }),
+      applyChanges([{ op: 'create', path: target, content: 'new' }], {
+        codexHome: tmp,
+        overwrite: false,
+      }),
     ).rejects.toThrow(/exists/i);
     await fs.remove(tmp);
   });

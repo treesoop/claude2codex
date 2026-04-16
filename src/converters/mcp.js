@@ -4,7 +4,9 @@ import { createChange } from './types.js';
 
 export const mcpConverter = {
   name: 'mcp',
-  canHandle(item) { return item.type === 'mcp'; },
+  canHandle(item) {
+    return item.type === 'mcp';
+  },
   convert(item, ctx) {
     const tomlObj = { mcp_servers: {} };
     const entry = {};
@@ -21,9 +23,12 @@ export const mcpConverter = {
     }
     tomlObj.mcp_servers[item.name] = entry;
     const content = TOML.stringify(tomlObj);
-    const configPath = item.scope === 'project'
-      ? path.join(item.projectPath, '.codex', 'config.toml')
-      : path.join(ctx.codexHome, 'config.toml');
-    return [createChange('merge', { path: configPath, format: 'toml', content, strategy: 'deep-merge' })];
+    const configPath =
+      item.scope === 'project'
+        ? path.join(item.projectPath, '.codex', 'config.toml')
+        : path.join(ctx.codexHome, 'config.toml');
+    return [
+      createChange('merge', { path: configPath, format: 'toml', content, strategy: 'deep-merge' }),
+    ];
   },
 };

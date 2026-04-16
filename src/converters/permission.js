@@ -3,7 +3,9 @@ import { createChange, createLoss } from './types.js';
 
 export const permissionConverter = {
   name: 'permission',
-  canHandle(item) { return item.type === 'permission'; },
+  canHandle(item) {
+    return item.type === 'permission';
+  },
   convert(item, ctx) {
     const hasDeny = item.mode === 'deny';
     const sandbox = hasDeny ? 'workspace-write' : 'read-only';

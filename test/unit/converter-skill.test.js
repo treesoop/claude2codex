@@ -5,8 +5,13 @@ describe('skill converter', () => {
 
   test('copies skill dir to ~/.agents/skills/', () => {
     const item = {
-      id: 'skill:user:seo', type: 'skill', scope: 'user', origin: { file: '/x' },
-      name: 'seo-audit', description: 'SEO', skillDir: '/home/.claude/skills/seo-audit',
+      id: 'skill:user:seo',
+      type: 'skill',
+      scope: 'user',
+      origin: { file: '/x' },
+      name: 'seo-audit',
+      description: 'SEO',
+      skillDir: '/home/.claude/skills/seo-audit',
       droppedFrontmatterKeys: ['allowed-tools'],
     };
     const result = skillConverter.convert(item, ctx);
@@ -17,9 +22,13 @@ describe('skill converter', () => {
 
   test('plugin skill gets prefix', () => {
     const item = {
-      id: 'skill:user:sp:brainstorming', type: 'skill', scope: 'user',
+      id: 'skill:user:sp:brainstorming',
+      type: 'skill',
+      scope: 'user',
       origin: { file: '/x', pluginName: 'superpowers' },
-      name: 'brainstorming', description: 'x', skillDir: '/src',
+      name: 'brainstorming',
+      description: 'x',
+      skillDir: '/src',
       droppedFrontmatterKeys: [],
     };
     const result = skillConverter.convert(item, ctx);
@@ -29,8 +38,13 @@ describe('skill converter', () => {
 
   test('dropped frontmatter emits info loss', () => {
     const item = {
-      id: 'skill:user:x', type: 'skill', scope: 'user', origin: { file: '/x' },
-      name: 'x', description: 'x', skillDir: '/x',
+      id: 'skill:user:x',
+      type: 'skill',
+      scope: 'user',
+      origin: { file: '/x' },
+      name: 'x',
+      description: 'x',
+      skillDir: '/x',
       droppedFrontmatterKeys: ['allowed-tools', 'context'],
     };
     const result = skillConverter.convert(item, ctx);

@@ -9,7 +9,9 @@ export function generateReport({ changes, losses, secrets, timestamp }) {
   lines.push('');
   lines.push('## Summary');
   lines.push(`- ${changes.length} changes applied`);
-  lines.push(`- ${losses.length} losses (${losses.filter(l => l.severity === 'warn' || l.severity === 'error').length} action required)`);
+  lines.push(
+    `- ${losses.length} losses (${losses.filter((l) => l.severity === 'warn' || l.severity === 'error').length} action required)`,
+  );
   lines.push(`- ${secrets.length} secrets pending`);
   lines.push('');
 

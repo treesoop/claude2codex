@@ -10,7 +10,15 @@ import { claudeMdConverter } from './claude-md.js';
 import { pluginConverter } from './plugin.js';
 
 const CONVERTER_ORDER = [
-  'plugin', 'mcp', 'skill', 'command', 'agent', 'hook', 'permission', 'settings', 'claude-md',
+  'plugin',
+  'mcp',
+  'skill',
+  'command',
+  'agent',
+  'hook',
+  'permission',
+  'settings',
+  'claude-md',
 ];
 
 export function convertAll(ir, { codexHome, agentsSkillsHome, mergeMode = 'merge' } = {}) {

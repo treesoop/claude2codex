@@ -170,7 +170,9 @@ export function buildCli() {
       log.info({ reportPath }, 'report written');
 
       if (globals.json) {
-        process.stdout.write(JSON.stringify({ snapshot: snapshot.dir, reportPath, errors }, null, 2) + '\n');
+        process.stdout.write(
+          JSON.stringify({ snapshot: snapshot.dir, reportPath, errors }, null, 2) + '\n',
+        );
       } else {
         process.stdout.write(report + '\n');
       }
@@ -294,11 +296,13 @@ export function buildCli() {
           process.stdout.write('no snapshots\n');
           return;
         }
-        process.stdout.write(`${'DIR'.padEnd(50)} ${'CREATED'.padEnd(26)} ${'STATUS'.padEnd(12)} CHANGES\n`);
+        process.stdout.write(
+          `${'DIR'.padEnd(50)} ${'CREATED'.padEnd(26)} ${'STATUS'.padEnd(12)} CHANGES\n`,
+        );
         for (const s of snapshots) {
           const dir = path.basename(s.dir);
           process.stdout.write(
-            `${dir.padEnd(50)} ${(s.createdAt || '').padEnd(26)} ${(s.status || '').padEnd(12)} ${s.changeCount ?? ''}\n`
+            `${dir.padEnd(50)} ${(s.createdAt || '').padEnd(26)} ${(s.status || '').padEnd(12)} ${s.changeCount ?? ''}\n`,
           );
         }
       }

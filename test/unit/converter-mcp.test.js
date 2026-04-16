@@ -5,9 +5,15 @@ describe('mcp converter', () => {
 
   test('stdio server emits config.toml merge', () => {
     const item = {
-      id: 'mcp:user:playwright', type: 'mcp', scope: 'user', origin: { file: '/x' },
-      name: 'playwright', transport: 'stdio', command: 'npx',
-      args: ['-y', '@playwright/mcp'], envKeys: ['PW_TOKEN'],
+      id: 'mcp:user:playwright',
+      type: 'mcp',
+      scope: 'user',
+      origin: { file: '/x' },
+      name: 'playwright',
+      transport: 'stdio',
+      command: 'npx',
+      args: ['-y', '@playwright/mcp'],
+      envKeys: ['PW_TOKEN'],
     };
     const result = mcpConverter.convert(item, ctx);
     expect(result).toHaveLength(1);
@@ -20,8 +26,14 @@ describe('mcp converter', () => {
 
   test('http server emits url and bearer_token_env_var', () => {
     const item = {
-      id: 'mcp:user:linear', type: 'mcp', scope: 'user', origin: { file: '/x' },
-      name: 'linear', transport: 'http', url: 'https://mcp.linear.app', envKeys: ['LINEAR_TOKEN'],
+      id: 'mcp:user:linear',
+      type: 'mcp',
+      scope: 'user',
+      origin: { file: '/x' },
+      name: 'linear',
+      transport: 'http',
+      url: 'https://mcp.linear.app',
+      envKeys: ['LINEAR_TOKEN'],
     };
     const result = mcpConverter.convert(item, ctx);
     expect(result[0].content).toContain('url = "https://mcp.linear.app"');
@@ -30,8 +42,15 @@ describe('mcp converter', () => {
 
   test('project-scope writes to project config.toml', () => {
     const item = {
-      id: 'mcp:project:news', type: 'mcp', scope: 'project', projectPath: '/proj',
-      origin: { file: '/x' }, name: 'news', transport: 'stdio', command: 'node', envKeys: [],
+      id: 'mcp:project:news',
+      type: 'mcp',
+      scope: 'project',
+      projectPath: '/proj',
+      origin: { file: '/x' },
+      name: 'news',
+      transport: 'stdio',
+      command: 'node',
+      envKeys: [],
     };
     const result = mcpConverter.convert(item, ctx);
     expect(result[0].path).toBe('/proj/.codex/config.toml');

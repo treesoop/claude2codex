@@ -18,8 +18,11 @@ export async function createSnapshot({ codexHome, touchedPaths, changes }) {
   }
 
   const manifest = {
-    version: '1', createdAt: new Date().toISOString(),
-    touchedPaths, changeCount: changes.length, status: 'pending',
+    version: '1',
+    createdAt: new Date().toISOString(),
+    touchedPaths,
+    changeCount: changes.length,
+    status: 'pending',
   };
   await atomicWriteFile(path.join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2));
   await atomicWriteFile(path.join(dir, 'changes.json'), JSON.stringify(changes, null, 2));

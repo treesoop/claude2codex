@@ -12,11 +12,14 @@ describe('snapshot', () => {
     await fs.writeFile(configPath, 'model = "gpt-5"\n');
 
     const snapshot = await createSnapshot({
-      codexHome, touchedPaths: [configPath],
+      codexHome,
+      touchedPaths: [configPath],
       changes: [{ op: 'merge', path: configPath }],
     });
     expect(await fs.pathExists(snapshot.dir)).toBe(true);
-    expect(await fs.readFile(path.join(snapshot.dir, 'before', 'config.toml'), 'utf8')).toBe('model = "gpt-5"\n');
+    expect(await fs.readFile(path.join(snapshot.dir, 'before', 'config.toml'), 'utf8')).toBe(
+      'model = "gpt-5"\n',
+    );
 
     await fs.writeFile(configPath, 'model = "changed"\n');
     await rollbackFromSnapshot(snapshot.dir, codexHome);
@@ -31,7 +34,8 @@ describe('snapshot', () => {
     const newFile = path.join(codexHome, 'prompts', 'hello.md');
 
     const snapshot = await createSnapshot({
-      codexHome, touchedPaths: [newFile],
+      codexHome,
+      touchedPaths: [newFile],
       changes: [{ op: 'create', path: newFile }],
     });
     await fs.ensureDir(path.dirname(newFile));
