@@ -1,6 +1,13 @@
 import { expandHome } from '../utils/path-resolver.js';
 import { mcpConverter } from './mcp.js';
 import { skillConverter } from './skill.js';
+import { commandConverter } from './command.js';
+import { agentConverter } from './agent.js';
+import { hookConverter } from './hook.js';
+import { permissionConverter } from './permission.js';
+import { settingsConverter } from './settings.js';
+import { claudeMdConverter } from './claude-md.js';
+import { pluginConverter } from './plugin.js';
 
 const CONVERTER_ORDER = [
   'plugin', 'mcp', 'skill', 'command', 'agent', 'hook', 'permission', 'settings', 'claude-md',
@@ -38,5 +45,15 @@ export function convertAll(ir, { codexHome, agentsSkillsHome, mergeMode = 'merge
 }
 
 function loadConverters() {
-  return { mcp: mcpConverter, skill: skillConverter };
+  return {
+    mcp: mcpConverter,
+    skill: skillConverter,
+    command: commandConverter,
+    agent: agentConverter,
+    hook: hookConverter,
+    permission: permissionConverter,
+    settings: settingsConverter,
+    'claude-md': claudeMdConverter,
+    plugin: pluginConverter,
+  };
 }
