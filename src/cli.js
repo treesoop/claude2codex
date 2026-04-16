@@ -13,6 +13,7 @@ import { formatPlan, extractSecrets } from './report/diff.js';
 import { runDoctorChecks } from './doctor/checks.js';
 import { expandHome } from './utils/path-resolver.js';
 import { atomicWriteFile } from './utils/atomic-write.js';
+import { dumpFixture } from './dump-fixture.js';
 
 async function confirm(message) {
   const rl = createInterface({ input: process.stdin, output: process.stderr });
@@ -306,6 +307,25 @@ export function buildCli() {
           );
         }
       }
+    });
+
+  /* ── dump-fixture ────────────────────────────────── */
+  program
+    .command('dump-fixture')
+    .description('export anonymized scan fixture for regression testing')
+    .option('--claude-home <path>', 'path to ~/.claude', expandHome('~/.claude'))
+    .option('--claude-json <path>', 'path to ~/.claude.json', expandHome('~/.claude.json'))
+    .option('--output <dir>', 'output directory', './cc2codex-fixture')
+    .action(async (opts) => {
+      const globalOpts = program.opts();
+      const log = createLogger({ verbose: globalOpts.verbose });
+      const { itemCount, outputDir } = await dumpFixture({
+        claudeHome: opts.claudeHome,
+        claudeJsonPath: opts.claudeJson,
+        outputDir: opts.output,
+        network: false,
+      });
+      log.info({ itemCount, outputDir }, 'fixture exported');
     });
 
   return program;
