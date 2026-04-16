@@ -9,3 +9,6 @@ test/fixtures/**/.cache/
 .env.*
 .idea/
 .vscode/
+.agents/
+.codex/
+AGENTS.md
