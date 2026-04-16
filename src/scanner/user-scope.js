@@ -61,7 +61,15 @@ export async function scanUserScope({ claudeHome, claudeJsonPath, cache, network
   }
 
   const enabled = globalSettings.enabledPlugins || {};
-  const marketplaces = globalSettings.extraKnownMarketplaces || {};
+  const knownMarketplacesPath = path.join(claudeHome, 'plugins', 'known_marketplaces.json');
+  let knownMarketplaces = {};
+  if (await fs.pathExists(knownMarketplacesPath)) {
+    knownMarketplaces = await readJsonSafe(knownMarketplacesPath, warnings);
+  }
+  const marketplaces = {
+    ...knownMarketplaces,
+    ...(globalSettings.extraKnownMarketplaces || {}),
+  };
   const pluginCacheRoot = path.join(claudeHome, 'plugins', 'cache');
   for (const [entry, isEnabled] of Object.entries(enabled)) {
     if (!isEnabled) continue;
@@ -72,7 +80,7 @@ export async function scanUserScope({ claudeHome, claudeJsonPath, cache, network
       warnings.push({
         severity: 'warn',
         code: 'MARKETPLACE_MISSING',
-        message: `marketplace ${marketplaceName} referenced by ${entry} is not in extraKnownMarketplaces`,
+        message: `marketplace ${marketplaceName} referenced by ${entry} not found in known_marketplaces.json or extraKnownMarketplaces`,
       });
       continue;
     }
