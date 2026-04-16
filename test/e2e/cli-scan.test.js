@@ -1,7 +1,7 @@
 import { run, createTempSetup, flags } from './helpers.js';
 import fs from 'fs-extra';
 
-describe('cc2codex scan (e2e)', () => {
+describe('claude2codex scan (e2e)', () => {
   let setup;
   beforeEach(async () => {
     setup = await createTempSetup();

@@ -2,7 +2,7 @@ import { run, createTempSetup, flags } from './helpers.js';
 import fs from 'fs-extra';
 import path from 'node:path';
 
-describe('cc2codex rollback (e2e)', () => {
+describe('claude2codex rollback (e2e)', () => {
   let setup;
   beforeEach(async () => {
     setup = await createTempSetup();

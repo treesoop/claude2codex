@@ -1,5 +1,5 @@
-const BEGIN = '<!-- cc2codex:begin -->';
-const END = '<!-- cc2codex:end -->';
+const BEGIN = '<!-- claude2codex:begin -->';
+const END = '<!-- claude2codex:end -->';
 const MARKER_RE = new RegExp(`${escapeRe(BEGIN)}[\\s\\S]*?${escapeRe(END)}`, 'g');
 
 export function mergeMarkdown(existingStr, incomingContent) {

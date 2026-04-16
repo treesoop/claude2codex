@@ -30,7 +30,7 @@ describe('applyChanges', () => {
     const toml = await fs.readFile(path.join(codexHome, 'config.toml'), 'utf8');
     expect(toml).toContain('multi_agent = true');
     const agents = await fs.readFile(path.join(codexHome, 'AGENTS.md'), 'utf8');
-    expect(agents).toContain('cc2codex:begin');
+    expect(agents).toContain('claude2codex:begin');
     await fs.remove(tmp);
   });
 

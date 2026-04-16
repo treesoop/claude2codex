@@ -1,4 +1,4 @@
-# cc2codex
+# claude2codex
 
 Universal migration tool from Claude Code to OpenAI Codex CLI.
 
@@ -7,7 +7,7 @@ Scans your Claude Code setup (`~/.claude`, plugins, MCP servers, skills, command
 ## Quick Start
 
 ```bash
-npx cc2codex migrate
+npx claude2codex migrate
 ```
 
 This will:
@@ -23,14 +23,14 @@ This will:
 
 | Command | Description |
 |---|---|
-| `cc2codex scan` | Scan Claude Code setup, output inventory |
-| `cc2codex plan` | Scan + convert, show what would change (dry-run) |
-| `cc2codex migrate` | Scan + convert + apply with snapshot |
-| `cc2codex rollback` | Restore from latest snapshot |
-| `cc2codex doctor` | Verify current Codex setup health |
-| `cc2codex report` | Re-print the latest migration report |
-| `cc2codex snapshots` | List available snapshots |
-| `cc2codex dump-fixture` | Export anonymized setup for regression testing |
+| `claude2codex scan` | Scan Claude Code setup, output inventory |
+| `claude2codex plan` | Scan + convert, show what would change (dry-run) |
+| `claude2codex migrate` | Scan + convert + apply with snapshot |
+| `claude2codex rollback` | Restore from latest snapshot |
+| `claude2codex doctor` | Verify current Codex setup health |
+| `claude2codex report` | Re-print the latest migration report |
+| `claude2codex snapshots` | List available snapshots |
+| `claude2codex dump-fixture` | Export anonymized setup for regression testing |
 
 ## Global Options
 
@@ -63,7 +63,7 @@ This will:
 
 ## Safety
 
-- **Snapshot before every migration** -- automatically created at `~/.codex/.cc2codex-backup-<timestamp>/`
+- **Snapshot before every migration** -- automatically created at `~/.codex/.claude2codex-backup-<timestamp>/`
 - **Automatic rollback on failure** -- if any step fails, the entire migration is reverted
 - **Non-destructive merge** -- existing Codex config is preserved; new items are added alongside
 - **Idempotent** -- re-running `migrate` is safe; markers prevent duplication
@@ -71,7 +71,7 @@ This will:
 
 ## Loss Reporting
 
-Items that can't be translated are reported in `~/.cc2codex/reports/<timestamp>.md`:
+Items that can't be translated are reported in `~/.claude2codex/reports/<timestamp>.md`:
 - **Action Required**: dropped hooks, collapsed permissions, pending secrets
 - **Informational**: dropped frontmatter keys, plugin namespace flattening
 
@@ -80,7 +80,7 @@ Items that can't be translated are reported in `~/.cc2codex/reports/<timestamp>.
 Export your setup as an anonymized fixture for regression testing:
 
 ```bash
-cc2codex dump-fixture --output my-fixture
+claude2codex dump-fixture --output my-fixture
 ```
 
 Then submit the fixture directory as a PR to help cover more edge cases.

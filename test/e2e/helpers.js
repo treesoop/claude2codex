@@ -3,7 +3,7 @@ import fs from 'fs-extra';
 import os from 'node:os';
 import path from 'node:path';
 
-const BIN = path.resolve('bin/cc2codex.js');
+const BIN = path.resolve('bin/claude2codex.js');
 
 export function run(args, { env } = {}) {
   return execSync(`node ${BIN} ${args}`, {
@@ -15,7 +15,7 @@ export function run(args, { env } = {}) {
 }
 
 export async function createTempSetup() {
-  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'cc2codex-e2e-'));
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'claude2codex-e2e-'));
   const claudeHome = path.join(tmp, '.claude');
   const codexHome = path.join(tmp, '.codex');
   await fs.ensureDir(path.join(claudeHome, 'skills', 'demo'));

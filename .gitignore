@@ -2,7 +2,7 @@ node_modules/
 coverage/
 .DS_Store
 *.log
-.cc2codex/
+.claude2codex/
 test/fixtures/**/out/
 test/fixtures/**/.cache/
 .env

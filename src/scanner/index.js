@@ -9,7 +9,7 @@ export async function scan({
   claudeHome = expandHome('~/.claude'),
   claudeJsonPath = expandHome('~/.claude.json'),
   network = true,
-  cacheDir = expandHome('~/.cc2codex/cache'),
+  cacheDir = expandHome('~/.claude2codex/cache'),
   includeProjects = true,
 } = {}) {
   await fs.ensureDir(cacheDir);

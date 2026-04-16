@@ -11,7 +11,7 @@ describe('plugin scan (integration, offline)', () => {
   let workDir;
 
   beforeEach(async () => {
-    workDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cc2codex-plugin-scan-'));
+    workDir = await fs.mkdtemp(path.join(os.tmpdir(), 'claude2codex-plugin-scan-'));
     await fs.copy(fixtureRoot, workDir);
     const settings = path.join(workDir, '.claude', 'settings.json');
     const raw = JSON.parse(await fs.readFile(settings, 'utf8'));

@@ -28,7 +28,7 @@ async function confirm(message) {
 export function buildCli() {
   const program = new Command();
   program
-    .name('cc2codex')
+    .name('claude2codex')
     .description('Universal migration tool from Claude Code to Codex CLI')
     .version('0.1.0-alpha.0')
     .option('-v, --verbose', 'enable verbose logging', false)
@@ -57,7 +57,7 @@ export function buildCli() {
         network: opts.network !== false,
       });
 
-      const outPath = path.join(expandHome('~/.cc2codex'), 'last-scan.json');
+      const outPath = path.join(expandHome('~/.claude2codex'), 'last-scan.json');
       await atomicWriteFile(outPath, JSON.stringify(ir, null, 2));
 
       if (globals.json) {
@@ -166,7 +166,7 @@ export function buildCli() {
         timestamp: new Date().toISOString(),
       });
 
-      const reportsDir = path.join(expandHome('~/.cc2codex'), 'reports');
+      const reportsDir = path.join(expandHome('~/.claude2codex'), 'reports');
       const reportPath = await writeReport(report, { reportsDir });
       log.info({ reportPath }, 'report written');
 
@@ -248,7 +248,7 @@ export function buildCli() {
       const globals = program.opts();
 
       if (globals.json) {
-        const scanPath = path.join(expandHome('~/.cc2codex'), 'last-scan.json');
+        const scanPath = path.join(expandHome('~/.claude2codex'), 'last-scan.json');
         if (await fs.pathExists(scanPath)) {
           const content = await fs.readFile(scanPath, 'utf8');
           process.stdout.write(content + '\n');
@@ -259,7 +259,7 @@ export function buildCli() {
         return;
       }
 
-      const reportsDir = path.join(expandHome('~/.cc2codex'), 'reports');
+      const reportsDir = path.join(expandHome('~/.claude2codex'), 'reports');
       if (!(await fs.pathExists(reportsDir))) {
         process.stderr.write('no reports found\n');
         process.exitCode = 1;
@@ -315,7 +315,7 @@ export function buildCli() {
     .description('export anonymized scan fixture for regression testing')
     .option('--claude-home <path>', 'path to ~/.claude', expandHome('~/.claude'))
     .option('--claude-json <path>', 'path to ~/.claude.json', expandHome('~/.claude.json'))
-    .option('--output <dir>', 'output directory', './cc2codex-fixture')
+    .option('--output <dir>', 'output directory', './claude2codex-fixture')
     .action(async (opts) => {
       const globalOpts = program.opts();
       const log = createLogger({ verbose: globalOpts.verbose });

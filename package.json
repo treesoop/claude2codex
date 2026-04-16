@@ -1,11 +1,11 @@
 {
-  "name": "cc2codex",
+  "name": "claude2codex",
   "version": "0.1.0-alpha.0",
   "description": "Universal migration tool from Claude Code to OpenAI Codex CLI",
   "type": "module",
   "files": ["bin", "src", "README.md", "LICENSE"],
   "bin": {
-    "cc2codex": "./bin/cc2codex.js"
+    "claude2codex": "./bin/claude2codex.js"
   },
   "engines": {
     "node": ">=20"
@@ -15,7 +15,7 @@
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
     "lint": "eslint src test",
     "format": "prettier --write src test",
-    "cc2codex": "node bin/cc2codex.js"
+    "claude2codex": "node bin/claude2codex.js"
   },
   "dependencies": {
     "@iarna/toml": "^2.2.5",

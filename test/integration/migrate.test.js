@@ -16,7 +16,7 @@ describe('full migrate pipeline', () => {
   let workDir, codexHome;
 
   beforeEach(async () => {
-    workDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cc2codex-migrate-'));
+    workDir = await fs.mkdtemp(path.join(os.tmpdir(), 'claude2codex-migrate-'));
     codexHome = path.join(workDir, '.codex');
     await fs.ensureDir(codexHome);
   });

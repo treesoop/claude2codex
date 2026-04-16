@@ -4,7 +4,7 @@ import { atomicWriteFile } from '../utils/atomic-write.js';
 
 export async function createSnapshot({ codexHome, touchedPaths, changes }) {
   const ts = new Date().toISOString().replace(/[:.]/g, '-');
-  const dir = path.join(codexHome, `.cc2codex-backup-${ts}`);
+  const dir = path.join(codexHome, `.claude2codex-backup-${ts}`);
   const beforeDir = path.join(dir, 'before');
   await fs.ensureDir(beforeDir);
 
@@ -51,7 +51,7 @@ export async function listSnapshots(codexHome) {
   const entries = await fs.readdir(codexHome, { withFileTypes: true });
   const snapshots = [];
   for (const e of entries) {
-    if (!e.isDirectory() || !e.name.startsWith('.cc2codex-backup-')) continue;
+    if (!e.isDirectory() || !e.name.startsWith('.claude2codex-backup-')) continue;
     const mp = path.join(codexHome, e.name, 'manifest.json');
     if (await fs.pathExists(mp)) {
       const m = JSON.parse(await fs.readFile(mp, 'utf8'));

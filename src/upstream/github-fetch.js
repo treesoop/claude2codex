@@ -6,7 +6,7 @@ const TREE = (owner, repo, ref) =>
   `https://api.github.com/repos/${owner}/${repo}/git/trees/${ref}?recursive=1`;
 
 async function fetchJson(url, { token } = {}) {
-  const headers = { 'user-agent': 'cc2codex' };
+  const headers = { 'user-agent': 'claude2codex' };
   if (token) headers.authorization = `Bearer ${token}`;
   const res = await fetch(url, { headers });
   if (!res.ok) return null;
@@ -14,7 +14,7 @@ async function fetchJson(url, { token } = {}) {
 }
 
 async function fetchText(url, { token } = {}) {
-  const headers = { 'user-agent': 'cc2codex' };
+  const headers = { 'user-agent': 'claude2codex' };
   if (token) headers.authorization = `Bearer ${token}`;
   const res = await fetch(url, { headers });
   if (!res.ok) return null;
