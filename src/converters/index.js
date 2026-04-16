@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { expandHome } from '../utils/path-resolver.js';
 import { mcpConverter } from './mcp.js';
 import { skillConverter } from './skill.js';
@@ -23,7 +24,7 @@ const CONVERTER_ORDER = [
 
 export function convertAll(ir, { codexHome, agentsSkillsHome, mergeMode = 'merge', only, skip } = {}) {
   const home = codexHome || expandHome('~/.codex');
-  const skillsHome = agentsSkillsHome || expandHome('~/.agents/skills');
+  const skillsHome = agentsSkillsHome || path.join(path.dirname(home), '.agents', 'skills');
   const ctx = { codexHome: home, agentsSkillsHome: skillsHome, mergeMode };
 
   const changes = [];
